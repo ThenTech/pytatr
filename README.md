@@ -1,5 +1,7 @@
 # pytatr 🥔
 
+[![AI:W WRITE](https://img.shields.io/badge/AI-WRITE-grey?style=flat&logoSize=auto&labelColor=13171f)](https://0rwx.com)
+
 A folder-based task tracker for repositories using `git` version control. It is a reimplementation inspired by [tsoding/tatr](https://github.com/tsoding/tatr).
 
 Each task is a folder `tasks/<HUID>/TASK.md`. The file starts with YAML frontmatter, so each task is also a native
@@ -41,13 +43,13 @@ tasks/
 
 ## Differences from tatr
 
-| Topic        | `tatr`                                        | `pytatr`                                                       |
-| ------------ | --------------------------------------------- | -------------------------------------------------------------- |
-| Properties   | Markdown list under a `# title` heading       | YAML frontmatter, so Obsidian reads them as note properties    |
-| Tool         | C program, compile it, Linux only             | One Python file, standard library only, Linux, macOS, Windows  |
-| Queries      | Tatr Query Language                           | Command line flags, combined with AND (`-t`, `-x`, `--lt`, ...) |
-| Mass update  | `ls -update`                                  | `ls -u` with the same language (`open`, `close`, `+tag`, `-tag`), and a filter or `--any` is mandatory |
-| `TODO` links | `todo` replaces `TODO:` with `TASK(<HUID>):`  | `just task todo` adds `TASK(<HUID>)` above `TODO`/`FIXME` comments |
+| Topic        | `tatr`                                       | `pytatr`                                                                                               |
+| ------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Properties   | Markdown list under a `# title` heading      | YAML frontmatter, so Obsidian reads them as note properties                                            |
+| Tool         | C program, compile it, Linux only            | One Python file, standard library only, Linux, macOS, Windows                                          |
+| Queries      | Tatr Query Language                          | Command line flags, combined with AND (`-t`, `-x`, `--lt`, ...)                                        |
+| Mass update  | `ls -update`                                 | `ls -u` with the same language (`open`, `close`, `+tag`, `-tag`), and a filter or `--any` is mandatory |
+| `TODO` links | `todo` replaces `TODO:` with `TASK(<HUID>):` | `just task todo` adds `TASK(<HUID>)` above `TODO`/`FIXME` comments                                     |
 
 The commands keep the `tatr` names: `just task ls`, `just task new`, `just task find`, `just task ref`,
 `just task summary` and `just task todo`. Each output line starts with `path:line:`, so editors can go to the task file.

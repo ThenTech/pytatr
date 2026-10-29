@@ -1,6 +1,22 @@
+# See https://github.com/casey/just
+
+export HOME := home_directory()
+
+
+#######################################
+# Development
+#######################################
+
+sync:
+    uv sync --dev
+upgrade:
+	uv lock --upgrade
+	uv sync --upgrade --group dev
+
 # Test src/pytatr.py against tasks/README.md and README.md
 test *args:
     uv run --quiet src/test_pytatr.py {{args}}
+
 
 #######################################
 # Tasks (see tasks/README.md)
@@ -15,3 +31,14 @@ tasks *args:
 [positional-arguments]
 task command="help" *args:
     @uv run --quiet src/pytatr.py "$@"
+
+
+#######################################
+# Tooling
+#######################################
+
+lint:
+    uv run ruff check src
+format:
+	uv run ruff check --select I --fix src
+	uv run ruff format src
